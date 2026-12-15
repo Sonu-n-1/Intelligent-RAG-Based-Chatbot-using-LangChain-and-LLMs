@@ -111,7 +111,7 @@ Please record your own scores for your chosen backend in the table below after r
 
 | Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 |
 |---|---|---|---|---|---|
-| _fill in_ | | | | | |
+| _fill in_ | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.833 | 0.68 | 1.0 |
 
 ## Testing
 
@@ -157,6 +157,92 @@ rag-chatbot/
 ```
 
 More detail: [docs/problem_domain.md](docs/problem_domain.md) · [docs/architecture.md](docs/architecture.md)
+
+## How to Run
+
+### Prerequisites
+- **Python 3.10 – 3.13** ([python.org](https://www.python.org/downloads/)). On Windows, tick **"Add python.exe to PATH"** during installation.
+- **Git** ([git-scm.com](https://git-scm.com/downloads))
+- A free **Groq API key** ([console.groq.com](https://console.groq.com)), or [Ollama](https://ollama.com) for a fully local LLM
+
+### 1. Get the code
+```bash
+git clone https://github.com/YOUR-USERNAME/REPO-NAME.git
+cd REPO-NAME
+```
+
+### 2. Create and activate a virtual environment
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again.
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+Your prompt should now start with `(.venv)`.
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+This takes a few minutes (it downloads PyTorch and sentence-transformers).
+
+### 4. Configure the environment
+**Windows:** `copy .env.example .env`  |  **macOS/Linux:** `cp .env.example .env`
+
+Open `.env` and set your LLM backend:
+
+```ini
+LLM_PROVIDER=groq
+GROQ_API_KEY=your_key_here
+LLM_MODEL=openai/gpt-oss-20b
+```
+
+> Provider model names change over time. If you see *"model not found"*, pick a current model from your provider's docs and set it in `LLM_MODEL`.
+
+Other backends (`ollama`, `openai`, `gemini`) are listed in `.env.example`.
+Never commit `.env`; it is already in `.gitignore`.
+
+### 5. Build the knowledge base (vector index)
+```bash
+python ingest.py
+```
+The first run downloads the embedding model (~90 MB). It finishes with an "Ingestion complete" summary showing documents and chunks indexed. To use your own documents, put them in `data/raw/` and run `python ingest.py --rebuild`.
+
+### 6. Start the chatbot
+**Web UI (recommended):**
+```bash
+streamlit run app.py
+```
+Open **http://localhost:8501**. Stop the app with `Ctrl+C` in the terminal.
+
+**Command line:**
+```bash
+python cli.py --show-sources
+```
+
+### 7. (Optional) Evaluate and test
+```bash
+pip install -r requirements-eval.txt
+python evaluate.py --judge-provider groq --judge-model openai/gpt-oss-20b
+python evaluate.py --no-ragas        # retrieval metrics only, no judge LLM needed
+```
+Offline unit tests: `LLM_PROVIDER=fake EMBEDDING_PROVIDER=fake python -m pytest -q`
+
+### Common problems
+| Problem | Fix |
+|---|---|
+| `python` not recognized | Reinstall Python with "Add to PATH" ticked, then reopen the terminal |
+| `Could not open requirements file` | You are in the wrong folder. `cd` into the folder that contains `requirements.txt` |
+| `No chroma index found` | Run `python ingest.py` first |
+| `model_not_found` from Groq | Set a current model in `LLM_MODEL` (see step 4) |
+| `GROQ_API_KEY is not set` | Add the key to `.env` and save the file |
+| `HF_TOKEN` warning | Harmless; ignore it |
 
 ## Troubleshooting
 
