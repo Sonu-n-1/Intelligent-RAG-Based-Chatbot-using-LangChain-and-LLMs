@@ -1,0 +1,4 @@
+# RAGAS evaluation (install on top of requirements.txt)
+-r requirements.txt
+ragas>=0.2.0
+datasets>=2.20.0

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <text x="550" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">RAG Chatbot Architecture</text>
+
+  <!-- Lane 1 -->
+  <rect x="15" y="55" width="1070" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="30" y="78" font-size="13" font-weight="700" fill="#1d4ed8">OFFLINE  ·  INGESTION   (python ingest.py)</text>
+
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="30"  y="100" width="170" height="80" rx="8" fill="#fff" stroke="#60a5fa"/>
+    <text x="115" y="125" font-weight="700">1 · Sources</text>
+    <text x="115" y="145" font-size="11.5" fill="#475569">PDF · Markdown · TXT</text>
+    <text x="115" y="161" font-size="11.5" fill="#475569">CSV · web pages (URLs)</text>
+
+    <rect x="230" y="100" width="170" height="80" rx="8" fill="#fff" stroke="#60a5fa"/>
+    <text x="315" y="125" font-weight="700">1 · Loaders</text>
+    <text x="315" y="145" font-size="11.5" fill="#475569">LangChain loaders +</text>
+    <text x="315" y="161" font-size="11.5" fill="#475569">normalised metadata</text>
+
+    <rect x="430" y="100" width="170" height="80" rx="8" fill="#fff" stroke="#60a5fa"/>
+    <text x="515" y="125" font-weight="700">2 · Chunking</text>
+    <text x="515" y="145" font-size="11.5" fill="#475569">512 tokens / 50 overlap</text>
+    <text x="515" y="161" font-size="11.5" fill="#475569">stable chunk IDs</text>
+
+    <rect x="630" y="100" width="170" height="80" rx="8" fill="#fff" stroke="#60a5fa"/>
+    <text x="715" y="125" font-weight="700">3 · Embeddings</text>
+    <text x="715" y="145" font-size="11.5" fill="#475569">sentence-transformers /</text>
+    <text x="715" y="161" font-size="11.5" fill="#475569">Ollama nomic / OpenAI</text>
+
+    <rect x="830" y="100" width="225" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="942" y="125" font-weight="700">4 · Vector store (persisted)</text>
+    <text x="942" y="145" font-size="11.5" fill="#475569">ChromaDB (default) or FAISS</text>
+    <text x="942" y="161" font-size="11.5" fill="#475569">+ manifest.json for reproducibility</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arr)">
+    <line x1="200" y1="140" x2="228" y2="140"/>
+    <line x1="400" y1="140" x2="428" y2="140"/>
+    <line x1="600" y1="140" x2="628" y2="140"/>
+    <line x1="800" y1="140" x2="828" y2="140"/>
+  </g>
+
+  <!-- Lane 2 -->
+  <rect x="15" y="250" width="1070" height="215" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="30" y="273" font-size="13" font-weight="700" fill="#15803d">ONLINE  ·  QUERY   (Streamlit app / CLI)</text>
+
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="30"  y="300" width="150" height="80" rx="8" fill="#fff" stroke="#4ade80"/>
+    <text x="105" y="325" font-weight="700">User question</text>
+    <text x="105" y="345" font-size="11.5" fill="#475569">+ chat history</text>
+
+    <rect x="204" y="300" width="150" height="80" rx="8" fill="#fff" stroke="#4ade80"/>
+    <text x="279" y="325" font-weight="700">Query rewrite</text>
+    <text x="279" y="345" font-size="11.5" fill="#475569">history → standalone</text>
+    <text x="279" y="361" font-size="11.5" fill="#475569">question</text>
+
+    <rect x="378" y="300" width="150" height="80" rx="8" fill="#fff" stroke="#4ade80"/>
+    <text x="453" y="325" font-weight="700">5 · Retriever</text>
+    <text x="453" y="345" font-size="11.5" fill="#475569">embed query →</text>
+    <text x="453" y="361" font-size="11.5" fill="#475569">top-k similarity / MMR</text>
+
+    <rect x="552" y="300" width="150" height="80" rx="8" fill="#fff" stroke="#4ade80"/>
+    <text x="627" y="325" font-weight="700">6 · Prompt builder</text>
+    <text x="627" y="345" font-size="11.5" fill="#475569">numbered context +</text>
+    <text x="627" y="361" font-size="11.5" fill="#475569">grounding rules</text>
+
+    <rect x="726" y="300" width="150" height="80" rx="8" fill="#fff" stroke="#4ade80"/>
+    <text x="801" y="325" font-weight="700">7 · LLM</text>
+    <text x="801" y="345" font-size="11.5" fill="#475569">Ollama · Groq ·</text>
+    <text x="801" y="361" font-size="11.5" fill="#475569">OpenAI · Gemini</text>
+
+    <rect x="900" y="300" width="170" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="985" y="325" font-weight="700">8 · Grounded answer</text>
+    <text x="985" y="345" font-size="11.5" fill="#475569">streamed, with [n]</text>
+    <text x="985" y="361" font-size="11.5" fill="#475569">citations + sources</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arr)">
+    <line x1="180" y1="340" x2="202" y2="340"/>
+    <line x1="354" y1="340" x2="376" y2="340"/>
+    <line x1="528" y1="340" x2="550" y2="340"/>
+    <line x1="702" y1="340" x2="724" y2="340"/>
+    <line x1="876" y1="340" x2="898" y2="340"/>
+  </g>
+
+  <!-- Retriever <-> vector store link -->
+  <path d="M453 300 V228 H942 V182" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="700" y="221" font-size="11.5" fill="#1d4ed8" text-anchor="middle">similarity search over the persisted index</text>
+
+  <!-- Evaluation -->
+  <rect x="15" y="485" width="1070" height="55" rx="10" fill="#fefce8" stroke="#fde68a"/>
+  <text x="30" y="508" font-size="13" font-weight="700" fill="#a16207">EVALUATION  (python evaluate.py)</text>
+  <text x="30" y="528" font-size="12" fill="#475569">16 Q&amp;A pairs → retrieval hit-rate / MRR / abstention accuracy  +  RAGAS faithfulness &amp; answer relevancy (optionally context precision / recall)</text>
+</svg>

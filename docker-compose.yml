@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports: ["8501:8501"]
+    env_file: [.env]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - ./vectorstore:/app/vectorstore
+      - ./data:/app/data
+      - hf_cache:/root/.cache/huggingface
+    depends_on: [ollama]
+
+  # Local LLM server. After the first start run:  docker compose exec ollama ollama pull llama3.1:8b
+  # Not using Ollama? Set LLM_PROVIDER=groq|openai|gemini in .env and delete this service + depends_on.
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama_data:/root/.ollama]
+
+volumes:
+  hf_cache:
+  ollama_data:

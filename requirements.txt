@@ -1,0 +1,28 @@
+# ---- Core orchestration (LangChain) ----
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# ---- Vector stores ----
+langchain-chroma>=0.2.0
+chromadb>=0.5.0
+faiss-cpu>=1.8.0
+
+# ---- Embeddings (default: local sentence-transformers) ----
+langchain-huggingface>=0.1.0
+sentence-transformers>=3.0.0
+
+# ---- LLM backends (all optional at runtime; install what you use) ----
+langchain-ollama>=0.2.0
+langchain-groq>=0.2.0
+langchain-openai>=0.2.0
+langchain-google-genai>=2.0.0
+
+# ---- Loaders ----
+pypdf>=4.0.0
+beautifulsoup4>=4.12.0
+
+# ---- App / utilities ----
+streamlit>=1.38.0
+python-dotenv>=1.0.0
+pandas>=2.0.0

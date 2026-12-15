@@ -1,0 +1,140 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the minimum attendance required to write the end-semester exams?",
+    "ground_truth": "A minimum of 75% attendance in each course is required to be eligible for the end-semester examination.",
+    "expected_sources": [
+      "student_handbook.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "How much is the fine for a late library book?",
+    "ground_truth": "Overdue books are charged ₹2 per day per book.",
+    "expected_sources": [
+      "library_policy.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q03",
+    "question": "How many books can a postgraduate student borrow and for how long?",
+    "ground_truth": "Postgraduate students can borrow 6 books for 30 days.",
+    "expected_sources": [
+      "library_policy.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q04",
+    "question": "What CGPA is required to be eligible for campus placements?",
+    "ground_truth": "A minimum CGPA of 6.5 is required, along with no active backlogs.",
+    "expected_sources": [
+      "placement_policy.pdf"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q05",
+    "question": "What is the penalty for a first plagiarism offence?",
+    "ground_truth": "Zero marks for the assignment and a written warning placed in the student's file.",
+    "expected_sources": [
+      "student_handbook.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q06",
+    "question": "What is the hostel mess fee per month?",
+    "ground_truth": "The mess fee is ₹4,200 per month.",
+    "expected_sources": [
+      "hostel_rules.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q07",
+    "question": "Who is eligible for the need-based scholarship and how much waiver can they get?",
+    "ground_truth": "Students whose annual family income is below ₹4,00,000 can get a tuition waiver of up to 75%; applications are due by 31 August with an income certificate.",
+    "expected_sources": [
+      "fee_and_scholarship_policy.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q08",
+    "question": "How long do I have to apply for re-evaluation and what does it cost?",
+    "ground_truth": "Re-evaluation must be requested within 7 days of the publication of results, at a fee of ₹1,000 per paper.",
+    "expected_sources": [
+      "examination_regulations.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q09",
+    "question": "How many devices can I register on the campus Wi-Fi?",
+    "ground_truth": "Each student can register a maximum of 3 devices.",
+    "expected_sources": [
+      "it_acceptable_use_policy.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "What refund do I get if I withdraw within the first 14 days after classes begin?",
+    "ground_truth": "A 50% tuition refund is given for withdrawal within the first 14 days after classes begin.",
+    "expected_sources": [
+      "fee_and_scholarship_policy.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "What is the in-time for undergraduate hostel residents on weekdays?",
+    "ground_truth": "Undergraduate residents must be in the hostel by 10:00 PM on weekdays.",
+    "expected_sources": [
+      "hostel_rules.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "How much does an official transcript cost and how long does it take?",
+    "ground_truth": "An official transcript costs ₹500 per copy and is issued within 7 working days.",
+    "expected_sources": [
+      "faq.csv"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q13",
+    "question": "Within how many days must I file a complaint with the Student Grievance Redressal Committee?",
+    "ground_truth": "A complaint must be filed within 15 working days of the event.",
+    "expected_sources": [
+      "student_handbook.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q14",
+    "question": "What grade point does an A+ carry and what is the minimum passing grade?",
+    "ground_truth": "An A+ carries 9 grade points; the minimum passing grade is C (40%).",
+    "expected_sources": [
+      "student_handbook.md"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q15",
+    "question": "Does the institute offer a PhD programme in marine biology?",
+    "answerable": false,
+    "expected_sources": []
+  },
+  {
+    "id": "q16",
+    "question": "Who won the cricket world cup in 2011?",
+    "answerable": false,
+    "expected_sources": []
+  }
+]
