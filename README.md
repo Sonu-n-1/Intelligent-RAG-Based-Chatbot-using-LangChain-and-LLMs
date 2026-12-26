@@ -180,7 +180,7 @@ Record your own results here after running:
 
 | Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 |
 |---|---|---|---|---|---|
-| Earlier version (512-token chunks) | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.833 | 0.68 | 1.0 |
+| Earlier version (512-token chunks) | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.872 | 0.68 | 1.0 |
 
 ## Tests
 ```
