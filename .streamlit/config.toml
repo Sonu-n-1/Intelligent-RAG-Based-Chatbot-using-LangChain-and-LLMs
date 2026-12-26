@@ -1,0 +1,10 @@
+[server]
+# false = Streamlit opens your default browser automatically.
+# (Docker passes --server.headless=true on its command line instead.)
+headless = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2563eb"
