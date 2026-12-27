@@ -180,7 +180,9 @@ Record your own results here after running:
 
 | Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 |
 |---|---|---|---|---|---|
-| Earlier version (512-token chunks) | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.872 | 0.68 | 1.0 |
+| 200-token chunks | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.962 | 0.912 | 1.0 |
+
+"On 16 test questions, the correct document was in the top 4 for all 14 answerable ones, faithfulness was 0.96 and answer relevancy 0.91, and it refused both unanswerable questions. It's a small test set, so I treat this as a sanity check, not proof of accuracy."
 
 ## Tests
 ```
