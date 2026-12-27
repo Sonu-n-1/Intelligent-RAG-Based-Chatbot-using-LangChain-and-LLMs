@@ -97,8 +97,7 @@ Set `LLM_PROVIDER=gemini` + `GOOGLE_API_KEY=...`, or `LLM_PROVIDER=openai` + `OP
 python ingest.py
 python doctor.py --test-llm
 ```
-Each line is marked `[ OK ]`, `[WARN]` or `[FAIL]`, with the fix printed underneath. It verifies Python, packages, `.env`, your API key and sends one tiny test request to your LLM. Fix any `[FAIL]` before continuing. (The "no index yet" message is expected at this point.)
-
+Each line is marked `[ OK ]`, `[WARN]` or `[FAIL]`, with the fix printed underneath. It verifies Python, packages, `.env`, your API key and sends one tiny test request to your LLM. Fix any `[FAIL]` before continuing.
 ## Step 7 - Start the chatbot
 ```
 python run.py
@@ -148,6 +147,8 @@ python ingest.py --embedding-provider ollama    # Nomic embeddings (after `ollam
 
 ## Evaluation (accuracy scores)
 
+Note: Groq's free tier has a daily request limit (100 per day on the account used here). A full run without `--full` needs roughly 60 requests; `--full` may exceed the limit.
+
 **1. Install the evaluation package (once):**
 ```
 pip install -r requirements-eval.txt
@@ -182,7 +183,7 @@ Record your own results here after running:
 |---|---|---|---|---|---|
 | 200-token chunks | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.962 | 0.912 | 1.0 |
 
-"On 16 test questions, the correct document was in the top 4 for all 14 answerable ones, faithfulness was 0.96 and answer relevancy 0.91, and it refused both unanswerable questions. It's a small test set, so I treat this as a sanity check, not proof of accuracy."
+Measured on 16 questions (14 answerable, 2 out of scope). Both out-of-scope questions were refused. The test set is small, so treat these scores as a sanity check.
 
 ## Tests
 ```
