@@ -30,6 +30,7 @@ Follow the steps in order. Commands marked **Windows** are for PowerShell (the V
 | **VS Code** (optional) | any | [code.visualstudio.com](https://code.visualstudio.com/) with the *Python* extension |
 | **Git** (optional) | any | Only needed to clone from GitHub |
 
+
 Check it worked:
 ```
 python --version
@@ -39,6 +40,7 @@ It should print `Python 3.12.x` or `3.13.x`. (On Windows, `py --version` also wo
 ## Step 2 - Get the project and open the right folder
 
 - **From GitHub:** `git clone https://github.com/Sonu-n-1/Intelligent-RAG-Based-Chatbot-using-LangChain-and-LLMs.git`
+
 
 ## Step 3 - Create a virtual environment
 
@@ -113,6 +115,8 @@ Click an example question in the sidebar, or type your own:
 
 Open **📚 Sources** under an answer to see which files and passages were used.
 
+![Overview](docs/screenshots/overview.png)
+
 ## Step 9 - Stop the app
 Click the terminal and press **`Ctrl+C`**. Closing the browser tab does **not** stop it.
 
@@ -175,9 +179,9 @@ The judge is your `.env` LLM by default; override it with `--judge-provider groq
 
 Record your own results here after running:
 
-| Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 |
+| Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 | mrr | context_precision@4 | 
 |---|---|---|---|---|---|
-| 200-token chunks | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.962 | 0.912 | 1.0 |
+| 1 | 200-token chunks | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.962 | 0.912 | 1.0 | 0.952 | 0.411 |
 
 Measured on 16 questions (14 answerable, 2 out of scope). Both out-of-scope questions were refused. The test set is small, so treat these scores as a sanity check.
 
