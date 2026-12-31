@@ -30,8 +30,6 @@ Follow the steps in order. Commands marked **Windows** are for PowerShell (the V
 | **VS Code** (optional) | any | [code.visualstudio.com](https://code.visualstudio.com/) with the *Python* extension |
 | **Git** (optional) | any | Only needed to clone from GitHub |
 
-**Windows only:** if typing `python` opens the Microsoft Store, turn the shortcut off: *Settings → Apps → Advanced app settings → App execution aliases* → switch **off** `python.exe` and `python3.exe`. Then close and reopen VS Code / your terminal.
-
 Check it worked:
 ```
 python --version
@@ -41,8 +39,6 @@ It should print `Python 3.12.x` or `3.13.x`. (On Windows, `py --version` also wo
 ## Step 2 - Get the project and open the right folder
 
 - **From GitHub:** `git clone https://github.com/Sonu-n-1/Intelligent-RAG-Based-Chatbot-using-LangChain-and-LLMs.git`
-
-In VS Code use **File → Open Folder…** and select the folder that **directly contains `app.py`, `requirements.txt` and `README.md`**.
 
 ## Step 3 - Create a virtual environment
 
@@ -253,16 +249,6 @@ Run `python doctor.py` first; it detects most of these and prints the fix.
 
 | Symptom | Fix |
 |---|---|
-| **Browser doesn't open** | Start with `python run.py`, or open `http://localhost:8501` manually. Make sure `.streamlit/config.toml` does not contain `headless = true`. |
-| Terminal stops at **"Email:"** | Press **Enter** (leave it blank). `ingest.py` and `run.py` normally prevent this prompt. |
-| `python` is not recognized / opens Microsoft Store | Reinstall Python with *Add to PATH* ticked, turn off the Store aliases (Step 1), reopen the terminal. |
-| `Activate.ps1 ... running scripts is disabled` | `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again. |
-| `Could not open requirements file` | You're in the wrong folder (often one level too high). `cd` into the folder that contains `requirements.txt` (Step 2). |
-| `ModuleNotFoundError` | The venv isn't active or Step 4 didn't finish. Activate it and run `pip install -r requirements.txt`. |
-| `No chroma index found` | Run `python ingest.py` (or just `python run.py`). |
-| `The index was built with embeddings X but ...` | You changed the embedding model. Run `python ingest.py --rebuild`. |
-| **`model_not_found` / "model does not exist"** | Provider renamed or removed the model. Run `python doctor.py --list-groq-models`, copy a chat-model name into `.env` as `LLM_MODEL=<name>`, restart the app. |
-| `API key was rejected` / `GROQ_API_KEY is not set` | Re-copy the key into `.env` (no quotes/spaces), save with Ctrl+S, restart. |
 | `Rate limit reached` (429) | Free-tier limit; wait a minute and retry. |
 | `Connection refused` on port 11434 | Start Ollama and run `ollama pull llama3.1:8b`. |
 | `Port 8501 is already in use` | Stop the old app (`Ctrl+C`) or use `python run.py --port 8600`. |
