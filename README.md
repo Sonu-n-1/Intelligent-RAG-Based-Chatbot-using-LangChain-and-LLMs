@@ -271,7 +271,7 @@ Run `python doctor.py` first; it detects most of these and prints the fix.
 |---|---|
 | `Rate limit reached` (429) | Free-tier limit; wait a minute and retry. |
 | `Connection refused` on port 11434 | Start Ollama and run `ollama pull llama3.1:8b`. |
-| `Too Slow in Process` Ollama | Ollama can run in offline but takes more time respond |
+| `Too Slow in Process` Ollama | Ollama can run in offline, but takes more time respond |
 | `Port 8501 is already in use` | Stop the old app (`Ctrl+C`) or use `python run.py --port 8600`. |
 | Answers say "I don't have enough information" too often | Raise `TOP_K`, lower `MIN_RELEVANCE`, check the file really is indexed (sidebar shows the file count). |
 | `HF_TOKEN` / "unauthenticated requests" notice | Harmless, ignore it. |
