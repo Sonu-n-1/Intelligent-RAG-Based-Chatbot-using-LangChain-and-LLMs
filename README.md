@@ -16,6 +16,22 @@ The bundled demo knowledge base is a fictional college's policies (attendance, l
 - Evaluation with **RAGAS** (faithfulness, answer relevancy) plus retrieval metrics
 - `doctor.py` setup checker, `run.py` one-command launcher, 18 offline tests, CI and Docker
 
+## Tools and Technologies
+
+| Category | Tools |
+|---|---|
+| Language | Python 3.10–3.13 |
+| RAG framework | LangChain |
+| LLM providers | Groq, Ollama, OpenAI, Google Gemini |
+| Embeddings | Sentence-Transformers (all-MiniLM-L6-v2), Ollama (nomic-embed-text), OpenAI |
+| Vector stores | ChromaDB (default), FAISS |
+| Document loading | PyPDF, Beautiful Soup, LangChain loaders (TXT, CSV) |
+| User interface | Streamlit, command-line interface |
+| Evaluation | RAGAS, hit rate, MRR, abstention accuracy |
+| Testing and CI | pytest, GitHub Actions |
+| Deployment | Docker, Docker Compose |
+| Configuration | python-dotenv (`.env`) |
+
 ---
 
 # Step-by-step: run it on your computer
