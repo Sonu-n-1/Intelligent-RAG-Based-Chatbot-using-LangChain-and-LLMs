@@ -196,7 +196,7 @@ The judge is your `.env` LLM by default; override it with `--judge-provider groq
 Record your own results here after running:
 
 | Run | LLM | Embeddings | Faithfulness | Answer relevancy | Hit-rate@4 | mrr | context_precision@4 | 
-|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|
 | 1 | 200-token chunks | groq: openai/gpt-oss-20b | huggingface: all-MiniLM-L6-v2 | 0.962 | 0.912 | 1.0 | 0.952 | 0.411 |
 
 Measured on 16 questions (14 answerable, 2 out of scope). Both out-of-scope questions were refused. The test set is small, so treat these scores as a sanity check.
